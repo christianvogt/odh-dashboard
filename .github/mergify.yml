@@ -1,11 +1,7 @@
 # Enqueue via pull_request_rules; @Mergifyio queue/requeue disabled (commands_restrictions).
 #
-# Two-label handoff (.github/workflows/mergify-clear-queue-eligibility.yml):
-#   lgtm          — Prow /lgtm; stripped on handoff so Tide does not merge the PR.
-#   mergify-lgtm  — Queue-eligibility token; survives flake dequeue; cleared on author
-#                   push (not Mergify update) so /lgtm is required before re-queue.
-#
-# Pilot: only PRs labeled mergify-testing are managed by Mergify.
+# Manages PRs targeting the `dev` branch. Queue eligibility is the `lgtm` and
+# `approved` labels.
 #
 # mergify/bypass-prow-checks — skips Mergify ci/prow* requirements; not GitHub ruleset injection.
 commands_restrictions:
@@ -26,11 +22,10 @@ merge_queue:
 # https://docs.mergify.com/configuration/sharing/
 shared:
   review_ready: &review-ready
-    - base = main
+    - base = dev
     - -draft
     - -conflict
-    - label = mergify-testing
-    - label = mergify-lgtm
+    - label = lgtm
     - label = approved
     - -label ~= ^do-not-merge/
     - label != needs-rebase
@@ -76,37 +71,7 @@ queue_rules:
     merge_conditions: *default-queue-conditions
 
 pull_request_rules:
-  # Review/conflict gates only — not CI failure (mergify-lgtm survives flake dequeue).
-  - name: Remove mergify-lgtm when no longer merge-ready
-    conditions:
-      - label = mergify-lgtm
-      - or:
-          - label != mergify-testing
-          - label != approved
-          - "#approved-reviews-by = 0"
-          - "#changes-requested-reviews-by > 0"
-          - conflict
-          - label ~= ^do-not-merge/
-          - label = needs-rebase
-    actions:
-      label:
-        remove:
-          - mergify-lgtm
-          - lgtm
-
-  # Pilot only — do not strip lgtm on non-pilot PRs (would block Tide).
-  - name: Hand off lgtm to mergify-lgtm
-    conditions:
-      - label = mergify-testing
-      - label = lgtm
-    actions:
-      label:
-        add:
-          - mergify-lgtm
-        remove:
-          - lgtm
-
-  # Merge main before queue so CI runs on current code. Bot update preserves mergify-lgtm;
+  # Merge dev before queue so CI runs on current code.
   # not queued (queue-position = -1; in-queue updates use update_method: merge).
   - name: Update when review-ready and behind
     conditions:
