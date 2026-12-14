@@ -1,0 +1,506 @@
+{
+ "cohort": {
+  "n": 769,
+  "bot": 807,
+  "sticky": 796,
+  "pre_signal": 27,
+  "no_sticky": 11,
+  "created_min": "2026-08-26",
+  "created_max": "2026-12-14",
+  "review_min": "2026-09-23",
+  "review_max": "2026-12-14",
+  "by_month": {
+   "2026-09": 11,
+   "2026-11": 269,
+   "2026-10": 305,
+   "2026-12": 184
+  }
+ },
+ "risk": {
+  "low": 138,
+  "medium": 374,
+  "high": 211,
+  "critical": 46
+ },
+ "confidence": {
+  "low": 174,
+  "medium": 387,
+  "high": 208
+ },
+ "action": {
+  "comment": 240,
+  "approve": 257,
+  "request-changes": 272
+ },
+ "outcome": {
+  "merged": 630,
+  "still-open": 74,
+  "closed-unmerged": 65
+ },
+ "post_review": {
+  "after-changes": 63,
+  "as-is": 567
+ },
+ "risk_conf": {
+  "low|low": 23,
+  "low|medium": 55,
+  "low|high": 60,
+  "medium|low": 80,
+  "medium|medium": 189,
+  "medium|high": 105,
+  "high|low": 57,
+  "high|medium": 115,
+  "high|high": 39,
+  "critical|low": 14,
+  "critical|medium": 28,
+  "critical|high": 4
+ },
+ "shape": {
+  "docs": {
+   "n": 8,
+   "risk": {
+    "low": 8,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "conf": {
+    "low": 1,
+    "medium": 2,
+    "high": 5
+   },
+   "clear": 7,
+   "approve": 5,
+   "merged": 3
+  },
+  "dependency": {
+   "n": 68,
+   "risk": {
+    "low": 11,
+    "medium": 33,
+    "high": 10,
+    "critical": 14
+   },
+   "conf": {
+    "low": 46,
+    "medium": 22,
+    "high": 0
+   },
+   "clear": 9,
+   "approve": 6,
+   "merged": 37
+  },
+  "revert": {
+   "n": 0,
+   "risk": {
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "conf": {
+    "low": 0,
+    "medium": 0,
+    "high": 0
+   },
+   "clear": 0,
+   "approve": 0,
+   "merged": 0
+  },
+  "harness": {
+   "n": 125,
+   "risk": {
+    "low": 3,
+    "medium": 13,
+    "high": 101,
+    "critical": 8
+   },
+   "conf": {
+    "low": 40,
+    "medium": 75,
+    "high": 10
+   },
+   "clear": 7,
+   "approve": 2,
+   "merged": 100
+  },
+  "single-package": {
+   "n": 255,
+   "risk": {
+    "low": 86,
+    "medium": 142,
+    "high": 21,
+    "critical": 6
+   },
+   "conf": {
+    "low": 43,
+    "medium": 129,
+    "high": 83
+   },
+   "clear": 193,
+   "approve": 130,
+   "merged": 223
+  },
+  "cross-package": {
+   "n": 278,
+   "risk": {
+    "low": 29,
+    "medium": 164,
+    "high": 74,
+    "critical": 11
+   },
+   "conf": {
+    "low": 40,
+    "medium": 147,
+    "high": 91
+   },
+   "clear": 173,
+   "approve": 99,
+   "merged": 237
+  },
+  "other": {
+   "n": 35,
+   "risk": {
+    "low": 1,
+    "medium": 22,
+    "high": 5,
+    "critical": 7
+   },
+   "conf": {
+    "low": 4,
+    "medium": 12,
+    "high": 19
+   },
+   "clear": 20,
+   "approve": 15,
+   "merged": 30
+  }
+ },
+ "clear": {
+  "n": 409,
+  "action": {
+   "approve": 257,
+   "request-changes": 72,
+   "comment": 80
+  },
+  "outcome": {
+   "merged": 360,
+   "closed-unmerged": 23,
+   "still-open": 26
+  },
+  "as_is": 335,
+  "after": 25
+ },
+ "refused": {
+  "n": 360,
+  "action": {
+   "comment": 160,
+   "request-changes": 200
+  },
+  "outcome": {
+   "merged": 270,
+   "still-open": 48,
+   "closed-unmerged": 42
+  },
+  "as_is": 232,
+  "after": 38
+ },
+ "refusal_reason": {
+  "risk": {
+   "n": 186,
+   "merged": 155,
+   "as_is": 134
+  },
+  "confidence": {
+   "n": 103,
+   "merged": 74,
+   "as_is": 63
+  },
+  "both": {
+   "n": 71,
+   "merged": 41,
+   "as_is": 35
+  }
+ },
+ "confirmed": {
+  "distinct_targets": 16,
+  "approved": [
+   10270,
+   10474,
+   10491
+  ],
+  "signal_refused": [
+   9929,
+   10268,
+   10325,
+   10331,
+   10358,
+   10459,
+   10481,
+   10588,
+   10847,
+   10848,
+   10869,
+   10942
+  ],
+  "other": [
+   10338
+  ],
+  "list": [
+   {
+    "pr": 9929,
+    "title": "Make Fullsend challenger state structured and stop noisy dispatch runs",
+    "risk": "high",
+    "conf": "medium",
+    "action": "comment",
+    "followups": [
+     "9949"
+    ]
+   },
+   {
+    "pr": 10268,
+    "title": "Improve UX for runtime install with only one supported install target",
+    "risk": "high",
+    "conf": "high",
+    "action": "comment",
+    "followups": [
+     "10274"
+    ]
+   },
+   {
+    "pr": 10270,
+    "title": "Disable runtime image Install when no supported target is enabled",
+    "risk": "medium",
+    "conf": "high",
+    "action": "approve",
+    "followups": [
+     "10274"
+    ]
+   },
+   {
+    "pr": 10325,
+    "title": "RHOAIENG-96983, RHOAIENG-96984: harden TLS profile resolution and add BFF live reload",
+    "risk": "critical",
+    "conf": "medium",
+    "action": "request-changes",
+    "followups": [
+     "10561"
+    ]
+   },
+   {
+    "pr": 10331,
+    "title": "feat(fullsend): run CodeRabbit and Jira inside the review pre-script (Fullsend v0.48.1)",
+    "risk": "high",
+    "conf": "medium",
+    "action": "request-changes",
+    "followups": [
+     "10357",
+     "10434"
+    ]
+   },
+   {
+    "pr": 10338,
+    "title": "fix(autox): incorrect winner logic and add fallback for missing tasks",
+    "risk": "medium",
+    "conf": "medium",
+    "action": "request-changes",
+    "followups": [
+     "10511"
+    ]
+   },
+   {
+    "pr": 10358,
+    "title": "fix(fullsend): restore stock review agent NOTE to fix challenger missing-context",
+    "risk": "high",
+    "conf": "low",
+    "action": "request-changes",
+    "followups": [
+     "10434"
+    ]
+   },
+   {
+    "pr": 10459,
+    "title": "feat(AutoRAG bff)  Add Neo4j support to AutoRAG BFF and playground",
+    "risk": "high",
+    "conf": "low",
+    "action": "request-changes",
+    "followups": [
+     "10533"
+    ]
+   },
+   {
+    "pr": 10474,
+    "title": "feat(evalhub): open the suite details drawer from the whole benchmark suite tile",
+    "risk": "medium",
+    "conf": "medium",
+    "action": "approve",
+    "followups": [
+     "10514"
+    ]
+   },
+   {
+    "pr": 10481,
+    "title": "fix(fullsend): render the real Jira link in the review sticky",
+    "risk": "high",
+    "conf": "medium",
+    "action": "comment",
+    "followups": [
+     "10536"
+    ]
+   },
+   {
+    "pr": 10491,
+    "title": "feat(evalhub): open the benchmark details drawer from the whole benchmark tile",
+    "risk": "medium",
+    "conf": "medium",
+    "action": "approve",
+    "followups": [
+     "10531"
+    ]
+   },
+   {
+    "pr": 10588,
+    "title": "RHOAIENG-101142: Harden Cypress E2E selection",
+    "risk": "high",
+    "conf": "low",
+    "action": "request-changes",
+    "followups": [
+     "10752"
+    ]
+   },
+   {
+    "pr": 10847,
+    "title": "Run Fullsend review on the stock v0.57.1 skill and shim",
+    "risk": "high",
+    "conf": "low",
+    "action": "request-changes",
+    "followups": [
+     "10950"
+    ]
+   },
+   {
+    "pr": 10848,
+    "title": "feat(DCH): Add opt-in ConnectionType resolution to connection endpoints",
+    "risk": "high",
+    "conf": "high",
+    "action": "comment",
+    "followups": [
+     "11038"
+    ]
+   },
+   {
+    "pr": 10869,
+    "title": "RHAI-58488: Let one Fullsend check skill emit multiple Checks rows",
+    "risk": "high",
+    "conf": "medium",
+    "action": "comment",
+    "followups": [
+     "11065"
+    ]
+   },
+   {
+    "pr": 10942,
+    "title": "feat(ui-core): add shared watch and notification support",
+    "risk": "high",
+    "conf": "high",
+    "action": "comment",
+    "followups": [
+     "10885"
+    ]
+   }
+  ]
+ },
+ "refusal_reason_confirmed": {
+  "risk": 8,
+  "confidence": 0,
+  "both": 4
+ },
+ "signal_only": {
+  "n": 139,
+  "merged": 116,
+  "as_is": 103,
+  "as_is_no_followup": 99
+ },
+ "approvals": {
+  "n": 257,
+  "confirmed": 3
+ },
+ "n_high": 257,
+ "n_low": 512,
+ "dims_high": {
+  "foundation": 29,
+  "audience": 15,
+  "span": 114,
+  "contract": 122,
+  "isolation": 60,
+  "sensitivity": 109,
+  "reversibility": 9,
+  "verification": 13,
+  "focus": 32
+ },
+ "dims_low": {
+  "sensitivity": 200,
+  "audience": 28,
+  "focus": 53,
+  "isolation": 179,
+  "reversibility": 23,
+  "contract": 192,
+  "foundation": 93,
+  "verification": 4,
+  "span": 55
+ },
+ "n_below": 561,
+ "conf_binding_below": {
+  "evidence": 461,
+  "intent": 70,
+  "completeness": 30
+ },
+ "checks": {
+  "PR description|\u2705": 465,
+  "Test impact|\u2705": 256,
+  "Test impact|\u274c": 155,
+  "PR description|\u274c": 83,
+  "PR description: Evidence|\u2705": 59,
+  "PR description: Problem|\u2705": 58,
+  "PR description: Solution|\u2705": 56,
+  "Test: Efficiency|\u2705": 42,
+  "Test: Evidence depth|\u2705": 34,
+  "Test: Automation|\u2705": 25,
+  "Test: Visual evidence|\u2705": 14,
+  "test-impact-review|\u2705": 13
+ },
+ "could_not_verify": 16,
+ "fail_rows": 176,
+ "dependency": {
+  "n": 68,
+  "low": 46,
+  "high": 0,
+  "approve": 6,
+  "merged": 37,
+  "as_is": 34,
+  "authors": {
+   "dependabot": 33,
+   "odh-dashboard-agent": 13,
+   "YuliaKrimerman": 7,
+   "dpanshug": 6,
+   "lucferbux": 2,
+   "redhat-chai-bot": 2
+  }
+ },
+ "median_merge_hours": 4.2,
+ "median_approve_hours": 3.5,
+ "fisher": {
+  "clear_vs_refused": 0.0157,
+  "approve_vs_refused": 0.1122
+ },
+ "stability": {
+  "groups": 18,
+  "risk_identical": 15,
+  "confidence_identical": 11,
+  "both_identical": 11,
+  "gate_flips": 2,
+  "action_changes": 8,
+  "dec_groups": 4,
+  "nov_groups": 14
+ }
+}

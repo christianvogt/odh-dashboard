@@ -1,0 +1,10 @@
+{
+ "groups": 18,
+ "risk_identical": 15,
+ "confidence_identical": 11,
+ "both_identical": 11,
+ "gate_flips": 2,
+ "action_changes": 8,
+ "dec_groups": 4,
+ "nov_groups": 14
+}

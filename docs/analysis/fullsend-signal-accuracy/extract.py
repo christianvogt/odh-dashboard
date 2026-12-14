@@ -208,6 +208,10 @@ def stage_cohort(repo, since, until, outdir, limit=None):
             pre_signal.append(num)
             continue
         p = parse_body(body)
+        if not p["risk"][0] or not p["confidence"][0]:
+            # a `### Signals` string can survive in old "Previous run" history without a live table
+            pre_signal.append(num)
+            continue
         files = [f["path"] for f in pr["files"]["nodes"]]
         merged = bool(pr["mergedAt"])
         last = pr["commits"]["nodes"][0]["commit"]["oid"] if pr["commits"]["nodes"] else None
@@ -319,20 +323,44 @@ def stage_followups(repo, rows, outdir):
 
 # --------------------------------------------------------------------------- stage 3
 def stage_stability(repo, outdir, sample):
+    """Collect same-(pr, head) re-reviews from retained `fullsend-review` artifacts.
+
+    Artifact layout changed during the window: older artifacts carry `risk`/`confidence`
+    inside `output/agent-result.json`; newer ones keep only the transformed shell there and
+    put the raw rating output in `output/odh/rating.json`. Read rating.json first.
+
+    Random artifact sampling almost never lands twice on the same `(pr, head)`; PR-branch
+    groups are far more likely to contain re-reviews, so prefer artifacts whose
+    `workflow_run.head_branch` is not a default/integration branch and sample those first.
+    """
     arts, page = [], 1
     while True:
         d = gh_json("api", f"repos/{repo}/actions/artifacts?name=fullsend-review&per_page=100&page={page}")
         items = d.get("artifacts", [])
         for a in items:
-            arts.append(dict(id=a["id"], created=a["created_at"], expired=a["expired"]))
+            w = a.get("workflow_run") or {}
+            arts.append(dict(id=a["id"], created=a["created_at"], branch=w.get("head_branch"),
+                             expired=a["expired"]))
         if len(items) < 100:
             break
         page += 1
         time.sleep(0.2)
     arts = [a for a in arts if not a["expired"]]
-    print(f"retained artifacts: {len(arts)}")
-    random.seed(11)
-    picked = random.sample(arts, min(sample, len(arts)))
+    skip = {"main", "master", "stable", "rhoai-3.6", "v3.6.0-fixes"}
+    by_branch = collections.defaultdict(list)
+    for a in arts:
+        b = a["branch"] or "?"
+        if b.lower() in skip or b.startswith("cherry-pick"):
+            continue
+        by_branch[b].append(a)
+    groups = sorted((v for v in by_branch.values() if len(v) > 1), key=len, reverse=True)
+    picked = [a for v in groups for a in sorted(v, key=lambda x: x["created"])]
+    if len(picked) < sample:  # top up with random artifacts when branches are exhausted
+        random.seed(11)
+        rest = [a for a in arts if a not in picked]
+        picked += random.sample(rest, min(sample - len(picked), len(rest)))
+    picked = picked[:sample]
+    print(f"retained artifacts: {len(arts)}; downloading {len(picked)}")
     run_dir = os.path.join(outdir, "artifacts")
     os.makedirs(run_dir, exist_ok=True)
     runs = []
@@ -347,31 +375,42 @@ def stage_stability(repo, outdir, sample):
             open(p, "wb").write(r.stdout)
         try:
             z = zipfile.ZipFile(p)
-            names = [n for n in z.namelist() if n.endswith("output/agent-result.json")]
-            if not names:
+            names = z.namelist()
+            base = None
+            for n in names:
+                if n.endswith("output/agent-result.json"):
+                    base = json.loads(z.read(n))
+                    break
+            if not base:
                 continue
-            rj = json.loads(z.read(names[0]))
+            rating = None
+            for n in names:
+                if n.endswith("output/odh/rating.json"):
+                    rating = json.loads(z.read(n))
+                    break
+            risk = (rating or {}).get("risk") or (base.get("risk") or {})
+            conf = (rating or {}).get("confidence") or (base.get("confidence") or {})
             runs.append(dict(
-                artifact=a["id"], created=a["created"], pr=rj.get("pr_number"),
-                head=rj.get("head_sha"), risk=(rj.get("risk") or {}).get("level"),
-                confidence=(rj.get("confidence") or {}).get("level"), action=rj.get("action"),
-                findings=len(rj.get("findings") or []),
+                artifact=a["id"], created=a["created"], branch=a["branch"],
+                pr=base.get("pr_number"), head=base.get("head_sha"),
+                risk=risk.get("level"), confidence=conf.get("level"),
+                action=base.get("action"), findings=len(base.get("findings") or []),
             ))
-        except Exception as exc:
+        except Exception as exc:  # corrupt/partial zip
             print(f"  skip {a['id']}: {exc}")
-        if i % 20 == 0:
+        if i % 40 == 0:
             print(f"  artifacts {i}/{len(picked)}", flush=True)
 
-    groups = collections.defaultdict(list)
+    pairs = collections.defaultdict(list)
     for r in runs:
         if r["pr"] and r["head"] and r["risk"]:
-            groups[(r["pr"], r["head"])].append(r)
-    repeated = {k: sorted(v, key=lambda x: x["created"]) for k, v in groups.items() if len(v) > 1}
+            pairs[(r["pr"], r["head"])].append(r)
+    repeated = {k: sorted(v, key=lambda x: x["created"]) for k, v in pairs.items() if len(v) > 1}
 
     def clear(risk, conf):
         return risk in ("low", "medium") and conf in ("medium", "high")
 
-    stats = dict(artifacts_parsed=len(runs), distinct_heads=len(groups), repeated_heads=len(repeated))
+    stats = dict(artifacts_parsed=len(runs), distinct_heads=len(pairs), repeated_heads=len(repeated))
     if repeated:
         stats.update(
             risk_identical=sum(1 for v in repeated.values() if len({x["risk"] for x in v}) == 1),
@@ -381,10 +420,10 @@ def stage_stability(repo, outdir, sample):
         )
     with open(os.path.join(outdir, "stability.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["pr", "head_sha", "run_created", "risk", "confidence", "action", "findings"])
+        w.writerow(["pr", "head_sha", "risk", "confidence", "action", "findings"])
         for (pr, sha), v in sorted(repeated.items()):
             for x in v:
-                w.writerow([pr, sha, x["created"], x["risk"], x["confidence"], x["action"], x["findings"]])
+                w.writerow([pr, sha, x["risk"], x["confidence"], x["action"], x["findings"]])
     json.dump(stats, open(os.path.join(outdir, "stability-summary.json"), "w"), indent=2)
     print(json.dumps(stats, indent=2))
     return stats

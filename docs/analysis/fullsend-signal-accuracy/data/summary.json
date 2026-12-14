@@ -1,0 +1,39 @@
+{
+  "repo": "opendatahub-io/odh-dashboard",
+  "since": "2026-09-15",
+  "until": "2026-12-14",
+  "bot_commented": 807,
+  "sticky": 796,
+  "cohort": 769,
+  "pre_signal_v2": 27,
+  "no_sticky": 11,
+  "risk": {
+    "high": 211,
+    "medium": 374,
+    "low": 138,
+    "critical": 46
+  },
+  "confidence": {
+    "medium": 387,
+    "low": 174,
+    "high": 208
+  },
+  "action": {
+    "comment": 240,
+    "approve": 257,
+    "request-changes": 272
+  },
+  "outcome": {
+    "merged": 630,
+    "still-open": 74,
+    "closed-unmerged": 65
+  },
+  "shape": {
+    "dependency": 68,
+    "single-package": 255,
+    "cross-package": 278,
+    "harness": 125,
+    "docs": 8,
+    "other": 35
+  }
+}
